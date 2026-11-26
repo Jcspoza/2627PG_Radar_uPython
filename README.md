@@ -41,13 +41,16 @@ Proyecto General: Radar en uPyhton 1ra aproximación
 | Cables dupond |             | SI     |         |
 | Protoboard    |             | SI     |         |
 
-### Enlaces a tutoriales e información
+### Enlaces a Proyectos similares y Librerías útiles
 
-| Tutorial                                                                                                       | Nivel  | Notas |
-| -------------------------------------------------------------------------------------------------------------- | ------ | ----- |
-| [Tutorial SF servo](https://docs.sunfounder.com/projects/pico-2w-kit/en/latest/component/component_servo.html) | Básico |       |
-|                                                                                                                |        |       |
-|                                                                                                                |        |       |
+| Nombre                                                                                                                                                    | Estructura / Elementos                   | uPy o C++ | Notas                                                                               |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | --------- | ----------------------------------------------------------------------------------- |
+| [Luke-Corwin- Pico Radar](https://github.com/Luke-Corwin/Pico_Radar)                                                                                      | Raspberry Pi Pico + HC-SR04 + Servo SG90 | **uPy**   | Visualización en PC                                                                 |
+| [CircuitDigest - Raspberry Pi Pico HC-SR04](https://circuitdigest.com/microcontroller-projects/how-to-interface-ultrasonic-sensor-with-raspberry-pi-pico) |                                          |           |                                                                                     |
+|                                                                                                                                                           |                                          |           |                                                                                     |
+| [Instructables - Arduino Radar with OLED Display](https://www.instructables.com/Arduino-Radar-Using-Ultrasonic-and-OLED-Display/)                         |                                          | C++       | lógica del radar                                                                    |
+| [HC-SR04 Sensor driver in micropython](https://github.com/rsc1975/micropython-hcsr04)                                                                     | Libreria para HC-SR04, bien diseñada     | uPy       | Usa el método nuevo : `machine.time_pulse_us() ` , que es mas exacto                |
+|                                                                                                                                                           | Libreria para SH1106                     |           | Muy parecida a la del SSD1306, se puede caso copiar un proyecto con el otro display |
 
 ### Programas importantes para el proyecto
 
