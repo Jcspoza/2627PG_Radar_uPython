@@ -6,29 +6,29 @@ Indice evolutivo del las clases del taller + libros y webs de referencia:
 
 ## Resumen de fases del proyecto (v0.1)
 
-### Fase 0- Investigación y configuración
+Fase 0- Investigación y configuración
 
-### 0.1 Investigación de proyectos similares
+0.1 Investigación de proyectos similares
 
-Proyecto General: Radar en uPyhton 1ra aproximación
+   Proyecto General: Radar en uPyhton 1ra aproximación
 
-### 0.2 Configuración del proyecto en fases
+0.2 Configuración del proyecto en fases
 
-### 1. Fase 1 - Manejo básico de elementos HW
+1. Fase 1 - Manejo básico de elementos HW
 
-#### 1.1 Manejo de servos con POO
+1.1 Manejo de servos con POO
 
-#### 1.2 Manejo de Sensores de distancia
+1.2 Manejo de Sensores de distancia
 
-#### 1.3 Manejo de display b/n grafico SH1106 ( puede posponerse)
+1.3 Manejo de display b/n grafico SH1106 ( puede posponerse)
 
-### Fase 2 - Prototipo servo + sensor distancia
+Fase 2 - Prototipo servo + sensor distancia
 
-#### 2.1 Prototipo básico SSU : servo + sensor Ultrasónico
+2.1 Prototipo básico SSU : servo + sensor Ultrasónico
 
-#### 2.2 Prototipo SSU con almacenamiento local de datos
+2.2 Prototipo SSU con almacenamiento local de datos
 
-#### 2.3 Prototipo SSU con envio / almacenamiento en PC de datos
+2.3 Prototipo SSU con envio / almacenamiento en PC de datos
 
 ---
 
@@ -38,6 +38,7 @@ Proyecto General: Radar en uPyhton 1ra aproximación
 | ------------- | ----------- | ------ | ------- |
 | uC PICO       |             | SI     |         |
 | Servo 0-180º  |             | SI     |         |
+| HCSR04        |             |        |         |
 | Cables dupond |             | SI     |         |
 | Protoboard    |             | SI     |         |
 
@@ -54,11 +55,19 @@ Proyecto General: Radar en uPyhton 1ra aproximación
 
 ### Programas importantes para el proyecto
 
-| Programa | Montaje | Objetivo | Notas HW |
-| -------- | ------- | -------- | -------- |
-|          |         |          |          |
-|          |         |          |          |
-|          |         |          |          |
+| Programa-Libreria                    | Objetivo                                 | version                                      | Notas HW |
+| ------------------------------------ | ---------------------------------------- | -------------------------------------------- | -------- |
+| [LibServo180v3.py](LibServo180v3.py) | Encapsular servo                         | v3 : mejoras en posicionar angulo y __Rep___ |          |
+| [hcsr04m.py](hcsr04m.py)             | Encapsular HCSR04 usando` time_pulse_us` |                                              |          |
+|                                      |                                          |                                              |          |
+
+---
+
+| Programa                                 | Montaje | Objetivo                                                                                                      | Notas HW                                   | Librerías          |
+| ---------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------ | ------------------ |
+| [PG_RadarNoV_1_0.py](PG_RadarNoV_1_0.py) | SSU#3   | 1er prototipo servo + hcsr04 SIN visualizacion // mueve de grado en grado de 0º a 180º y muestra la distancia | Errores esporádicos '-1' del sensor hcsr04 | LibServo180v3.py + |
+|                                          |         |                                                                                                               |                                            |                    |
+|                                          |         |                                                                                                               |                                            |                    |
 
 ---
 
@@ -105,7 +114,23 @@ Es decir :
 
 ### 0.2 Organización de proyecto en Fases (ver 0.1)
 
-Veer indice de este documento
+Ver indice de este documento
+
+### Fase 2 - Prototipo servo + sensor distancia
+
+#### 2.1 Prototipo básico SSU : servo + sensor Ultrasónico
+
+Primer prototipo hecho el día 6 de diciembre 
+
+![](./doc/1erprotoServoHCSR04_sinuC1.jpg)
+
+![](./doc/1erprotoServoHCSR04_sinuC21.jpg)
+
+Probado con este programa
+
+[PG_RadarNoV_1_0.py](PG_RadarNoV_1_0.py)  ==> FUNCIONA OK, salvo algunos errores de tipo '-1' que aparecen de vez en cuando
+
+Todo : en vez de tomar 1 sola medida por ángulo, tomar 3 y hacer una media
 
 ---
 
