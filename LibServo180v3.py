@@ -39,10 +39,10 @@ class Servo:
         self._dutyns = 0
             
     def relax(self):
-        self.spwm.duty_ns(0)
+        self._spwm.duty_ns(0)
         
     def off(self):
-        self.spwm.deinit()
+        self._spwm.deinit()
 
     def WriteAngle(self, deg, show=False):
         

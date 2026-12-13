@@ -20,10 +20,10 @@
 # Informative block - Start
 p_ucontroler = "Pico _,W,2,2W"
 p_HWdesc = "HCSR04 Trig GPIO12, Echo GPIO13 // 3,3v + Servo +5vol pwm en GPIO15"
-p_keyLib = "hcsr04m adaptada de github.com/rsc1975/micropython-hcsr04"
+p_keyLib = "hcsr04n adaptada de github.com/rsc1975/micropython-hcsr04 v2"
 p_project = "Radar servo y HCSR04 / Basic HW test- Sin visualizacion"
 p_file = "PG_RadarNoV_1_0.py"
-p_version = "1.0"
+p_version = "2.0"
 print(f"Project: {p_project} - Version: {p_version}")
 print(f"Extra HW & connect.: {p_HWdesc}")
 print(f"Key library : {p_keyLib}")
@@ -33,7 +33,7 @@ print("=====================================================================")
 # Informative block - End
 
 from LibServo180v3 import *
-from hcsr04m import HCSR04
+from hcsr04n import HCSR04
 from time import sleep, sleep_ms
 
 DELAY = 10

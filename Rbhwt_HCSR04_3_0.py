@@ -26,10 +26,10 @@ print(f"Valid for Microcontroler: {p_ucontroler}")
 print("=====================================================================")
 # Informative block - End
 
-from hcsr04m import HCSR04
+from hcsr04n import HCSR04
 from time import sleep
 
-medidor = HCSR04(trigger_pin = 12, echo_pin = 13)
+medidor = HCSR04(trigger_pin = 13, echo_pin = 12)
 while True:
     try:
         distancia = medidor.distance_cm()

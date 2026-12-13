@@ -116,9 +116,51 @@ Es decir :
 
 Ver indice de este documento
 
+### Fase 1 - Manejo básico de elementos HW
+
+#### 1.1 Manejo de servos con POO
+
+Ver clase 
+
+[GitHub - Jcspoza/2627CL03Servos: CMM BML-PyR - R Servos · GitHub](https://github.com/Jcspoza/2627CL03Servos)
+
+La **libreria  de control de servos POO**, es la de version 3 es la que se usara para controlar el servo
+
+[LibServo180v3.py](LibServo180v3.py)
+
+**Montaje HW**
+
+Servo <u>se alimenta a +5 volt</u>
+
+Control PWM de servo en **GPIO15**
+
+**Programa de test HW servo** POO con libreria en versión 3
+
+[R2627_servoclassv3_demo_v1.py](R2627_servoclassv3_demo_v1.py)
+
+#### 1.2 Manejo de Sensores de distancia - HCSR04
+
+Ver clase [GitHub - Jcspoza/2627CL4_Sensores_Distancia: 2627 Robotica: Sensores para medir Distancia · GitHub](https://github.com/Jcspoza/2627CL4_Sensores_Distancia)
+
+En la clase se usa la **libreria de control de sensor HCSR04 en la versión 'n'**, pero luego se evolucionara esta versión
+
+[2627PG_Radar_uPython](2627PG_Radar_uPython)
+
+**Montaje HW**
+
+El sensor se alimenta a 3.3 volt
+
+Trigger -> GPIO12
+
+Echo -> GPIO13
+
+**Programa test de HW**
+
+[Rbhwt_HCSR04_3_0.py](Rbhwt_HCSR04_3_0.py)
+
 ### Fase 2 - Prototipo servo + sensor distancia
 
-#### 2.1 Prototipo básico SSU : servo + sensor Ultrasónico
+#### 2.1 1er Prototipo básico SSU : servo + sensor Ultrasónico
 
 Primer prototipo hecho el día 6 de diciembre 
 
@@ -131,6 +173,42 @@ Probado con este programa
 [PG_RadarNoV_1_0.py](PG_RadarNoV_1_0.py)  ==> FUNCIONA OK, salvo algunos errores de tipo '-1' que aparecen de vez en cuando
 
 Todo : en vez de tomar 1 sola medida por ángulo, tomar 3 y hacer una media
+
+#### 2.2 Prototipo V2 SSU : servo + sensor Ultrasónico
+
+Despues de múltiples pruebas para **evitar los errores '-1'** : time-out cuando echo esta en nivel 1, pero **no baja a '0'**  (indicando eco recibido), se tienen las siguientes conclusiones:
+
+1. Cambiar a **alimentación de 5 volt** el sensor HCSR04
+   
+   Esto implica usar un divisor de tensión para adaptar a al lógica de 3.3 volt. Ver
+   
+   Yo he usado un trimer (potenciómetro) de 25k para hacer el divisor de tensión, que quedaría como 16k / 8k
+   
+   Por razones físicas de como estan dispuestos los pines, he tenido que cambiar la conexión de Triger y Echo a 
+   
+   **Trig --> GPIO13**
+   
+   **Echo --> GPIO12**
+   
+   +5 volt 
+
+2. **Si antes de la medida el pin ECHO esta en '1' resetearlo** => ver cambio en LibHCSR04v3
+   
+   Esto no evita el error '-1', pero si se da en medidas consecutivas, evita que la segunda media esta mal también
+
+3. **Tomar 3 o mas medidas para evitar inestabilidades + tomar la mediana de esta medidas**
+   
+   La **mediana es mejor que la media**, porque estamos hablando de medidas al mismo ángulo, luego no deberían estar muy alejadas. Si se da el caso de una medida muy fuera de la 'nube' de las otras, se descarta
+
+4. Usar mediciones en milímetros para evitar operaciones en coma flotante: evitar retrasos en las medidas
+
+##### Programa de test que recorre un semicírculo de 0 a 180 y vuelve de 180 a 0
+
+[PG_RadarNoV_3_0.py](PG_RadarNoV_3_0.py)
+
+usa libreria 
+
+[LibHCSR04v3.py](LibHCSR04v3.py)
 
 ---
 
