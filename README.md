@@ -26,21 +26,25 @@ Fase 2 - Prototipo servo + sensor distancia
 
 2.1 Prototipo básico SSU : servo + sensor Ultrasónico
 
-2.2 Prototipo SSU con almacenamiento local de datos
+2.3 Prototipo V2 SSU : servo + sensor Ultrasónico --> Evitar errores time-out -> '-1'
 
-2.3 Prototipo SSU con envio / almacenamiento en PC de datos
+Fase 3 - Prototipo servo + sensor distancia + Envio datos por USB 
+
+3.1 Estudio proyectos con envio de datos por USB y visualizacion en PC
+
+3.2 Prototipo servo + sensor distancia + Envio datos por USB / Usar un programa de visualizacion 'prestado"'
 
 ---
 
 ## Materiales necesarios (visión en Fase 0)
 
-| Material      | Descripcion | Kit SF | Montaje |
-| ------------- | ----------- | ------ | ------- |
-| uC PICO       |             | SI     |         |
-| Servo 0-180º  |             | SI     |         |
-| HCSR04        |             |        |         |
-| Cables dupond |             | SI     |         |
-| Protoboard    |             | SI     |         |
+| Material                                                                                                  | Descripcion                                                                                     | Kit SF | Montaje                                                                                                                                                                                                                                            |
+| --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| uC PICO                                                                                                   |                                                                                                 | SI     |                                                                                                                                                                                                                                                    |
+| [Servo 0-180º](https://docs.sunfounder.com/projects/pico-2w-kit/en/latest/component/component_servo.html) | Mecanismo tipo motor, en el que podemos controlar su giro entre 0º y 180º                       | SI     | Señal de control PWM en GPIO15 (con lógica 3.3volt), alimentación a **5volt**                                                                                                                                                                      |
+| [HCSR04](https://docs.sunfounder.com/projects/pico-2w-kit/en/latest/component/component_ultrasonic.html)  | Mide distancias por ultrasonidos. Rango 2cm a 400 cm. si es moderno alimentación a 3,3v posible | SI     | SUS#1 : Triger en GPIO12 + Echo en GPIO 13 / alimentación 3,3volt // SUS#2 : Triger en GPIO13 + Echo en GPIO 12 / alimentación**5.0volt**// Triger con lógica 3.3 volt // Compatible con display SH1106 que usa los GPIOS:4, 5, 16, 17, 18, 19, 20 |
+| Cables dupond                                                                                             |                                                                                                 | SI     |                                                                                                                                                                                                                                                    |
+| Protoboard                                                                                                |                                                                                                 | SI     |                                                                                                                                                                                                                                                    |
 
 ### Enlaces a Proyectos similares y Librerías útiles
 
@@ -146,7 +150,7 @@ En la clase se usa la **libreria de control de sensor HCSR04 en la versión 'n'*
 
 [2627PG_Radar_uPython](2627PG_Radar_uPython)
 
-**Montaje HW**
+**Montaje HW SUS#1**
 
 El sensor se alimenta a 3.3 volt
 
@@ -174,7 +178,7 @@ Probado con este programa
 
 Todo : en vez de tomar 1 sola medida por ángulo, tomar 3 y hacer una media
 
-#### 2.2 Prototipo V2 SSU : servo + sensor Ultrasónico
+#### 2.2 Prototipo V2 SSU : servo + sensor Ultrasónico --> Evitar errores time-out -> '-1'
 
 Despues de múltiples pruebas para **evitar los errores '-1'** : time-out cuando echo esta en nivel 1, pero **no baja a '0'**  (indicando eco recibido), se tienen las siguientes conclusiones:
 
@@ -184,7 +188,7 @@ Despues de múltiples pruebas para **evitar los errores '-1'** : time-out cuando
    
    Yo he usado un trimer (potenciómetro) de 25k para hacer el divisor de tensión, que quedaría como 16k / 8k
    
-   Por razones físicas de como estan dispuestos los pines, he tenido que cambiar la conexión de Triger y Echo a 
+   **Montaje SUS#2**: Por razones físicas de como estan dispuestos los pines, **he tenido que intercambiar la conexión de Triger y Echo** a 
    
    **Trig --> GPIO13**
    
@@ -192,7 +196,7 @@ Despues de múltiples pruebas para **evitar los errores '-1'** : time-out cuando
    
    +5 volt 
 
-2. **Si antes de la medida el pin ECHO esta en '1' resetearlo** => ver cambio en LibHCSR04v3
+2. **Si antes de la medida el pin ECHO esta en '1' --> resetearlo** => ver cambio en LibHCSR04v3
    
    Esto no evita el error '-1', pero si se da en medidas consecutivas, evita que la segunda media esta mal también
 
@@ -204,12 +208,105 @@ Despues de múltiples pruebas para **evitar los errores '-1'** : time-out cuando
 
 ##### Programa de test que recorre un semicírculo de 0 a 180 y vuelve de 180 a 0
 
-[PG_RadarNoV_3_0.py](PG_RadarNoV_3_0.py)
+[PG_RadarNoV_3_0.py](PG_RadarNoV_3_0.py) **ver funciones de 'suavizado' de ruido en las medidas**
 
-usa libreria 
+Basadas en proyecto
+
+[4810/code_before_25.10/pico2W/radar.py at 0d6331edae64b4e3c147da7485dc3725507b6c7a · Jingqim/4810 · GitHub](https://github.com/Jingqim/4810/blob/0d6331edae64b4e3c147da7485dc3725507b6c7a/code_before_25.10/pico2W/radar.py)
+
+Que tiene funciones para suavizar ruido y conseguir **medidas estables**
+
+Uso mi libreria 
 
 [LibHCSR04v3.py](LibHCSR04v3.py)
 
 ---
 
+### Fase 3 - Prototipo servo + sensor distancia + Envio datos por USB
+
+#### 3.1 Estudio proyectos con envio de datos por USB y visualización en PC
+
+Estudiar 
+
+[Luke-Corwin- Pico Radar](https://github.com/Luke-Corwin/Pico_Radar)
+
+y
+
+[GitHub - deaconsham/arduino-servo-radar: radar project · GitHub](https://github.com/deaconsham/arduino-servo-radar)
+
+Ambos usan pygame para dibujar el radar y pyserial para tomar los datos desde el uControlador
+
+Los dos proyectos usan la misma estructura de envio de informacion por USB : angulo, distancia que en nuestro codio en uPtyhon seria
+
+```
+print(f"{angulo},{edistancia}")
+```
+
+Cambio el programa en V3 a V4 modificando solo la linea de envio visualización de datos, y lo cargo como main.py en la PICO
+
+[RPG_RadarMain_4_0.py](RPG_RadarMain_4_0.py)
+
+si doy un CTRL + D en Thony , reseteo la Pico y comenzara a ejecutar el programa 'main.py' y veré en la consola de Thony algo como esto
+
+```
+MPY: soft reboot
+Project: Radar servo y HCSR04 ida + vuelta Continua + Emite datos por USB / Conecta con visulizacion en PC - Version: 4.0
+Extra HW & connect.: HCSR04 Trig GPIO13, Echo GPIO12 // 5v + Servo +5vol pwm en GPIO15
+Key library : hcsr04n adaptada de github.com/rsc1975/micropython-hcsr04 v2
+Fichero del script : PG_RadarMain_4_0.py
+Valid for Microcontroler: Pico _,W,2,2W
+=====================================================================
+0,853
+1,460
+2,464
+3,570
+4,570
+5,570
+6,570
+7,570
+8,570
+9,570
+10,570
+11,570
+12,570
+13,575
+```
+
+Para estar seguro de que el puerto serie "emite" esta informacion, podemso probar con un programa de lectura de puertos serie como PuTTy, y configurarlo 
+
+![](./doc/ConfigPutty_pico.png)
+
+Si ejecutamos la sesion serie veremos
+
+![](./doc/SalidaPutty_radar4.png)
+
+#### 3.2 Prototipo servo + sensor distancia + Envio datos por USB / Usar un programa de visualización 'prestado"'
+
+Ahora con el programa 
+
+[RPG_RadarMain_4_0.py](RPG_RadarMain_4_0.py)
+
+cargado como main en la PICO, pasamos Thonny a Python y nos aseguramso de tener las librerias 
+
+```
+import pygame
+import serial
+```
+
+disponibles para importacion ( ver pip)
+
+Luego con pequeños retoques en los programas de visualización, probamos la parte del PC tomando prestado de los proyectos arriba indicados
+
+[PcPGradar_pygame_v1MAL.py](PcPGradar_pygame_v1MAL.py)
+
+[PcPGradar_pygame_v2.py](PcPGradar_pygame_v2.py)
+
+
+
+en el primer caso no funciona y en el segundo si , pero con algunos matices
+
+---
+
 ### Todo:
+
+Prototipo SSU con almacenamiento local de datos
